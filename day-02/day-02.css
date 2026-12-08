@@ -1,0 +1,673 @@
+
+/* =========================================
+   01. GOOGLE FONTS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+
+/* =========================================
+   02. ROOT VARIABLES
+========================================= */
+
+:root {
+    --primary: #6366f1;
+    --secondary: #06b6d4;
+    --accent: #a855f7;
+
+    --dark: #080c18;
+    --dark-light: #111827;
+
+    --white: #ffffff;
+    --text: #334155;
+    --muted: #94a3b8;
+
+    --gradient: linear-gradient(
+        135deg,
+        #6366f1,
+        #06b6d4,
+        #a855f7
+    );
+
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+
+    --radius: 20px;
+
+    --transition: all 0.4s cubic-bezier(
+        0.16, 1, 0.3, 1
+    );
+}
+
+
+/* =========================================
+   03. RESET & GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7ff;
+    color: var(--text);
+    line-height: 1.8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   04. CUSTOM SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e2e8f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient);
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+
+/* =========================================
+   05. HEADER
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 8%;
+
+    background: rgba(8, 12, 24, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    animation: slideDown 0.8s ease;
+}
+
+header h1 {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+header h1:hover {
+    transform: scale(1.06);
+}
+
+
+/* =========================================
+   06. NAVIGATION
+========================================= */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    position: relative;
+
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 3px;
+
+    background: var(--gradient);
+    border-radius: 10px;
+
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: white;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   07. MAIN CONTAINER
+========================================= */
+
+main {
+    width: min(1150px, 90%);
+    margin: 90px auto;
+}
+
+
+/* =========================================
+   08. GENERAL SECTION DESIGN
+========================================= */
+
+section,
+aside {
+    position: relative;
+
+    padding: 55px;
+    margin-bottom: 45px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 1px solid rgba(99, 102, 241, 0.10);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+
+    animation: fadeUp 0.9s ease both;
+}
+
+section::before,
+aside::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--gradient);
+}
+
+section h2,
+aside h2 {
+    position: relative;
+
+    display: inline-block;
+
+    margin-bottom: 25px;
+
+    color: var(--dark);
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+section h2::after,
+aside h2::after {
+    content: "";
+
+    display: block;
+
+    width: 55%;
+    height: 4px;
+
+    margin-top: 8px;
+
+    background: var(--gradient);
+    border-radius: 20px;
+}
+
+section p,
+aside p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   09. ABOUT SECTION
+========================================= */
+
+#about {
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(99, 102, 241, 0.10),
+            transparent 35%
+        ),
+        white;
+}
+
+#about p {
+    max-width: 850px;
+}
+
+
+/* =========================================
+   10. PROJECTS SECTION
+========================================= */
+
+#projects {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+
+    background:
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(6, 182, 212, 0.07),
+            transparent 35%
+        ),
+        white;
+}
+
+#projects h2 {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   11. PROJECT CARDS
+========================================= */
+
+article {
+    position: relative;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f1f5ff
+    );
+
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+article::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--gradient);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: var(--transition);
+}
+
+article:hover {
+    transform: translateY(-12px);
+
+    border-color: rgba(99, 102, 241, 0.4);
+
+    box-shadow:
+        0 25px 50px rgba(99, 102, 241, 0.13),
+        0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+article:hover::before {
+    transform: scaleX(1);
+}
+
+article h3 {
+    color: #111827;
+
+    font-size: 21px;
+    font-weight: 800;
+
+    margin-bottom: 12px;
+
+    transition: var(--transition);
+}
+
+article:hover h3 {
+    color: var(--primary);
+}
+
+article p {
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   12. PROJECT IMAGE EFFECTS
+========================================= */
+
+article img {
+    width: 100%;
+    height: 230px;
+
+    object-fit: cover;
+
+    border-radius: 13px;
+
+    transition: transform 0.7s ease,
+                filter 0.7s ease;
+}
+
+article:hover img {
+    transform: scale(1.04);
+    filter: saturate(1.15);
+}
+
+
+/* =========================================
+   13. ASIDE / SKILLS SECTION
+========================================= */
+
+aside {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(99, 102, 241, 0.06),
+            rgba(6, 182, 212, 0.06)
+        ),
+        white;
+}
+
+aside h3 {
+    color: #1e293b;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    margin-top: 28px;
+    margin-bottom: 10px;
+}
+
+aside p {
+    padding: 15px 20px;
+
+    background: rgba(99, 102, 241, 0.06);
+
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+footer {
+    position: relative;
+
+    padding: 65px 20px;
+
+    text-align: center;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(99, 102, 241, 0.3),
+            transparent 50%
+        ),
+        #080c18;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer h2 {
+    font-size: 30px;
+    font-weight: 900;
+
+    margin-bottom: 20px;
+
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+footer p {
+    color: #94a3b8;
+    font-size: 14px;
+
+    margin: 10px 0;
+
+    transition: var(--transition);
+}
+
+footer p:hover {
+    color: white;
+}
+
+
+/* =========================================
+   15. ANIMATIONS
+========================================= */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   16. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    main {
+        width: 92%;
+        margin: 60px auto;
+    }
+
+    section,
+    aside {
+        padding: 35px;
+    }
+
+    article img {
+        height: 190px;
+    }
+}
+
+
+/* =========================================
+   17. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    main {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    #projects {
+        grid-template-columns: 1fr;
+    }
+
+    #projects h2 {
+        grid-column: auto;
+    }
+
+    section,
+    aside {
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    article {
+        padding: 20px;
+    }
+
+    article img {
+        height: 210px;
+    }
+
+    footer {
+        padding: 45px 20px;
+    }
+}
+
+
+/* =========================================
+   18. SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    section,
+    aside {
+        padding: 20px;
+    }
+
+    section h2,
+    aside h2 {
+        font-size: 24px;
+    }
+
+    article img {
+        height: 170px;
+    }
+}
+
+
+/* =========================================
+   19. ACCESSIBILITY
+========================================= */
+
+a:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
