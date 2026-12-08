@@ -127,9 +127,6 @@ No installation, package manager, framework, or build pipeline is required.
 day-02/
 ├── index.html       # Semantic page structure and portfolio content
 ├── day-02.css       # Active stylesheet
-├── advanced.css     # Advanced visual styling variant
-├── ai.css           # Experimental AI-inspired styling variant
-├── extreme.css      # Experimental premium styling variant
 ├── preview-desktop.png # Full-page desktop screenshot
 ├── preview-mobile.png  # Full-page mobile screenshot
 └── README.md        # Project documentation
@@ -162,28 +159,20 @@ day-02/
 
 ## Styling Variants
 
-Four CSS implementations are included:
+one CSS implementations are included:
 
 | File | Purpose |
 |---|---|
 | `day-02.css` | Active, balanced portfolio theme |
-| `advanced.css` | Advanced visual and interaction direction |
-| `ai.css` | Neo-cyber, high-contrast visual experiment |
-| `extreme.css` | Premium glassmorphism and immersive effects |
 
-To switch the active theme, update the stylesheet reference in `index.html`:
 
 ```html
-<link rel="stylesheet" href="advanced.css">
+<link rel="stylesheet" href="day-02.css">
 ```
 
 Available theme references:
 
 - `day-02.css`
-- `advanced.css`
-- `ai.css`
-- `extreme.css`
-
 ---
 
 ## Responsive Design
