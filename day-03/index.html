@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="School Admission Form">
+
+    <title>DAY 03 || Front-End</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <h1>DAY 03/Front-End</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#admission">Admission Form</a>
+        </nav>
+
+    </header>
+
+    <!-- MAIN -->
+    <main id="home">
+
+        <!-- INTRO SECTION -->
+        <section class="hero">
+
+            <span class="hero-tag">2026 - 2027 Admissions Open</span>
+
+            <h2>Welcome to Our School</h2>
+
+            <p>
+                Build your future with quality education.
+                Complete the admission form below to apply
+                for enrollment in our school.
+            </p>
+
+            <a href="#admission" class="hero-btn">
+                Apply for Admission
+            </a>
+
+            <h2>About Me</h2>
+            <p>
+                Hello! My name is <strong>Afnan Ahmed</strong>. I am a beginner
+                front-end developer in 2026, learning HTML, CSS and
+                JavaScript. I enjoy creating websites and
+                improving my coding skills.
+            </p>
+
+        </section>
+
+        <!-- ADMISSION FORM SECTION -->
+        <section class="admission-section" id="admission">
+
+            <div class="form-heading">
+
+                <span class="section-tag">STUDENT REGISTRATION</span>
+
+                <h2>School Admission Form</h2>
+
+                <p>
+                    Please fill in all required information
+                    carefully.
+                </p>
+
+                <p class="required-note">
+                    Fields marked with * are required.
+                </p>
+
+            </div>
+
+            <form action="#" method="post">
+
+                <!-- STUDENT INFORMATION -->
+                <fieldset>
+
+                    <legend>01. Student Information</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="student-name">
+                                Student Full Name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="student-name"
+                                name="student_name"
+                                placeholder="Enter student name"
+                                minlength="3"
+                                maxlength="60"
+                                autocomplete="name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="father-name">
+                                Father's Name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="father-name"
+                                name="father_name"
+                                placeholder="Enter father's name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date-of-birth">
+                                Date of Birth *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="date-of-birth"
+                                name="date_of_birth"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">
+                                Gender *
+                            </label>
+
+                            <select
+                                id="gender"
+                                name="gender"
+                                required>
+
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-age">
+                                Student Age *
+                            </label>
+
+                            <input
+                                type="number"
+                                id="student-age"
+                                name="student_age"
+                                placeholder="Enter age"
+                                min="3"
+                                max="20"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admission-class">
+                                Admission Class *
+                            </label>
+
+                            <select
+                                id="admission-class"
+                                name="admission_class"
+                                required>
+
+                                <option value="">Select class</option>
+                                <option value="nursery">Nursery</option>
+                                <option value="prep">Prep</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- PARENT INFORMATION -->
+                <fieldset>
+
+                    <legend>02. Parent / Guardian Information</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="guardian-name">
+                                Guardian Name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="guardian-name"
+                                name="guardian_name"
+                                placeholder="Enter guardian name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="relationship">
+                                Relationship *
+                            </label>
+
+                            <select
+                                id="relationship"
+                                name="relationship"
+                                required>
+
+                                <option value="">Select relationship</option>
+                                <option value="father">Father</option>
+                                <option value="mother">Mother</option>
+                                <option value="guardian">Other Guardian</option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">
+                                Contact Number *
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="e.g. 03001234567"
+                                autocomplete="tel"
+                                pattern="[0-9+\-\s]{10,15}"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="example@email.com"
+                                autocomplete="email">
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- ADDRESS INFORMATION -->
+                <fieldset>
+
+                    <legend>03. Address Information</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="address">
+                                Home Address *
+                            </label>
+
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="4"
+                                placeholder="Enter complete home address"
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">
+                                City *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                placeholder="Enter your city"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postal-code">
+                                Postal Code
+                            </label>
+
+                            <input
+                                type="text"
+                                id="postal-code"
+                                name="postal_code"
+                                placeholder="Enter postal code">
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- PREVIOUS SCHOOL -->
+                <fieldset>
+
+                    <legend>04. Previous School Information</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="previous-school">
+                                Previous School Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="previous-school"
+                                name="previous_school"
+                                placeholder="Enter previous school">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last-class">
+                                Last Attended Class
+                            </label>
+
+                            <input
+                                type="text"
+                                id="last-class"
+                                name="last_class"
+                                placeholder="Enter last class">
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- ADDITIONAL INFORMATION -->
+                <fieldset>
+
+                    <legend>05. Additional Information</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="message">
+                                Additional Message
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="4"
+                                placeholder="Write any additional information here..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="checkbox-group">
+
+                        <input
+                            type="checkbox"
+                            id="declaration"
+                            name="declaration"
+                            value="accepted"
+                            required>
+
+                        <label for="declaration">
+                            I confirm that the information provided
+                            above is correct and complete. *
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- BUTTONS -->
+                <div class="form-buttons">
+
+                    <button type="reset" class="reset-btn">
+                        Reset Form
+                    </button>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Application
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+         <h2>Contact Me</h2>
+        <h3>Email:</h3>
+        <h3 class="reset-btn">afnanraisahmed@gmail.com</h3>
+
+        <p>School Admission Portal | DAY 03</p>
+
+        <p>Designed with HTML & CSS</p>
+
+        <p class="copyright">
+            &copy; 2026 DAY 03. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
