@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration, Signup and Login Forms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>DAY 4-5 Front-End</h1>
+
+    <h2>1. Registration Form</h2>
+
+    <form action="#" method="post">
+
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <label for="fullname">Full Name:</label>
+            <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+            >
+            <br><br>
+
+            <label for="reg-email">Email Address:</label>
+            <input
+                type="email"
+                id="reg-email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+            <br><br>
+
+            <label for="phone">Phone Number:</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Enter your phone number"
+                autocomplete="tel"
+                required
+            >
+            <br><br>
+
+            <label for="dob">Date of Birth:</label>
+            <input
+                type="date"
+                id="dob"
+                name="dob"
+                required
+            >
+            <br><br>
+
+            <label for="address">Address:</label>
+            <textarea
+                id="address"
+                name="address"
+                placeholder="Enter your address"
+                required
+            ></textarea>
+            <br><br>
+
+            <button type="submit">Submit Registration</button>
+
+        </fieldset>
+    </form>
+
+    <hr>
+
+    <h2>2. Signup Form</h2>
+    <form action="#" method="post">
+
+        <fieldset>
+            <legend>Create Your Account</legend>
+
+            <label for="username">Username:</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Choose a username"
+                autocomplete="username"
+                required
+            >
+            <br><br>
+
+            <label for="signup-email">Email Address:</label>
+            <input
+                type="email"
+                id="signup-email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+            <br><br>
+
+            <label for="new-password">Create Password:</label>
+            <input
+                type="password"
+                id="new-password"
+                name="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+            <br><br>
+
+            <label for="confirm-password">Confirm Password:</label>
+            <input
+                type="password"
+                id="confirm-password"
+                name="confirm-password"
+                placeholder="Confirm your password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+            <br><br>
+
+            <button type="submit">Create Account</button>
+
+        </fieldset>
+    </form>
+
+    <hr>
+
+    <h2>3. Login Form</h2>
+    <form action="#" method="post">
+
+        <fieldset>
+            <legend>Login to Your Account</legend>
+
+            <label for="login-email">Email Address:</label>
+            <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="username"
+                required
+            >
+            <br><br>
+
+            <label for="login-password">Password:</label>
+            <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+            <br><br>
+
+            <button type="submit">Login</button>
+
+        </fieldset>
+    </form>
+
+</body>
+</html>
