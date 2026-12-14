@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Day 08 | JavaScript Practice</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+        :root {
+            --black: #080808;
+            --dark: #111111;
+            --panel: #151515;
+            --white: #ffffff;
+            --gray: #999999;
+            --border: #292929;
+            --code: #d4d4d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 45px 20px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--gray);
+        }
+
+        .day {
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 5px;
+            color: #ccc;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .line-numbers {
+            display: none;
+        }
+
+        /* HERO */
+
+        .hero {
+            margin-bottom: 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 49px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hero-line {
+            width: 55px;
+            height: 3px;
+            background: white;
+            margin-top: 20px;
+        }
+
+        /* EDITOR */
+
+        .editor {
+            background: var(--dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, .4);
+        }
+
+        /* EDITOR TOP BAR */
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: #191919;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #777;
+        }
+
+        .dot:nth-child(2) {
+            background: #999;
+        }
+
+        .dot:nth-child(3) {
+            background: #ccc;
+        }
+
+        .filename {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .language {
+            font-size: 11px;
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+
+        /* CODE AREA */
+
+        .code-area {
+            display: flex;
+            overflow-x: auto;
+            padding: 25px 0;
+            min-height: 450px;
+        }
+
+        .line-numbers {
+            min-width: 58px;
+            padding: 0 16px;
+            text-align: right;
+            color: #555;
+            font: 13px/1.85 'JetBrains Mono', monospace;
+            user-select: none;
+            border-right: 1px solid #292929;
+        }
+
+        pre {
+            padding: 0 24px;
+            color: var(--code);
+            font: 13px/1.85 'JetBrains Mono', monospace;
+            white-space: pre;
+            tab-size: 4;
+        }
+
+        code {
+            font: inherit;
+        }
+
+        /* SYNTAX COLORS - MONOCHROME */
+
+        .comment {
+            color: #777;
+        }
+
+        .keyword {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .string {
+            color: #bdbdbd;
+        }
+
+        .number {
+            color: #eeeeee;
+        }
+
+        .function {
+            color: #ffffff;
+        }
+
+        .operator {
+            color: #999999;
+        }
+
+        /* FOOTER */
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 20px 3px;
+            color: #777;
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        footer span {
+            color: #bbb;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:600px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            header {
+                margin-bottom: 35px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .code-area {
+                padding: 18px 0;
+            }
+
+            pre {
+                padding: 0 16px;
+                font-size: 12px;
+            }
+
+            .line-numbers {
+                min-width: 42px;
+                padding: 0 10px;
+                font-size: 12px;
+            }
+
+            .editor-header {
+                padding: 14px;
+            }
+        }
+
+        ::selection {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        ::-webkit-scrollbar {
+            height: 7px;
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">JS<span>LAB.</span></div>
+            <div class="day">DAY 08 / JAVASCRIPT</div>
+        </header>
+
+        <section class="hero">
+            <h1>JavaScript Practice.</h1>
+
+            <p>
+                Variables, Data Types and Operators.
+                <br>
+                Learning JavaScript one day at a time.
+            </p>
+
+            <div class="hero-line"></div>
+        </section>
+
+        <section class="editor">
+
+            <div class="editor-header">
+
+                <div class="dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+
+                <div class="filename">day08.js</div>
+
+                <div class="language">JAVASCRIPT</div>
+
+            </div>
+
+            <div class="code-area">
+
+                <pre><code id="codeDisplay"></code></pre>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <div>© 2026 CODELAB</div>
+            <div>DAY 08 <span>•</span> JAVASCRIPT LEARNING</div>
+            <div>BLACK & WHITE EDITION</div>
+        </footer>
+
+    </div>
+
+    <script>
+
+        // =====================================
+        // DAY 8: VARIABLES AND DATA TYPES
+        // =====================================
+
+        // const: value cannot be reassigned
+        const studentName = "AFNAN AHMED";
+
+        // let: value can be changed
+        let age = 20;
+        age = 21;
+
+        // Different data types
+        const city = "New York";
+        const price = 500;
+        const isStudent = true;
+        const result = null;
+        let score;
+
+        // Console output
+        console.log("Student:", studentName);
+        console.log("Age:", age);
+        console.log("City:", city);
+        console.log("Price:", price);
+        console.log("Boolean:", isStudent);
+        console.log("Null:", result);
+        console.log("Undefined:", score);
+
+        console.log("City type:", typeof city);
+        console.log("Price type:", typeof price);
+        console.log("Student type:", typeof isStudent);
+
+
+        // =====================================
+        // DAY 8: SHOPPING BILL
+        // =====================================
+
+        function calculateBill() {
+
+            const shirt = 1500;
+            const shoes = 3000;
+            const cap = 500;
+
+            const total = shirt + shoes + cap;
+
+            const discount = total * 0.10;
+
+            const finalBill = total - discount;
+
+            console.log("Shirt:", shirt);
+            console.log("Shoes:", shoes);
+            console.log("Cap:", cap);
+            console.log("Shopping Total:", total);
+            console.log("Discount:", discount);
+            console.log("Final Bill:", finalBill);
+        }
+
+
+        // =====================================
+        // DAY 8: CELSIUS TO FAHRENHEIT
+        // =====================================
+
+        function convertTemperature() {
+
+            const celsius = 25;
+
+            const fahrenheit = (celsius * 9 / 5) + 32;
+
+            console.log("Celsius:", celsius);
+            console.log("Fahrenheit:", fahrenheit);
+        }
+
+
+        // =====================================
+        // DAY 8: COMPARISON OPERATORS
+        // =====================================
+
+        function compareNumbers() {
+
+            const num1 = 50;
+            const num2 = 30;
+
+            let message;
+
+            if (num1 > num2) {
+
+                message = num1 + " is greater than " + num2;
+
+            } else if (num1 < num2) {
+
+                message = num2 + " is greater than " + num1;
+
+            } else {
+
+                message = "Both numbers are equal";
+
+            }
+
+            console.log("Comparison:", message);
+        }
+
+
+        // =====================================
+        // DAY 8: TYPE CONVERSION
+        // =====================================
+
+        function convertType() {
+
+            const originalValue = "500";
+
+            const convertedValue = Number(originalValue);
+
+            console.log("Original Value:", originalValue);
+            console.log("Original Type:", typeof originalValue);
+            console.log("Converted Value:", convertedValue);
+            console.log("Converted Type:", typeof convertedValue);
+        }
+
+
+        // =====================================
+        // DAY 8: == VS ===
+        // =====================================
+
+        const a = 5;
+        const b = "5";
+
+        console.log("Using == :", a == b);
+        console.log("Using === :", a === b);
+
+
+        // =====================================
+        // DAY 8: ARITHMETIC OPERATORS
+        // =====================================
+
+        const x = 10;
+        const y = 3;
+
+        console.log("Addition:", x + y);
+        console.log("Subtraction:", x - y);
+        console.log("Multiplication:", x * y);
+        console.log("Division:", x / y);
+        console.log("Remainder:", x % y);
+        console.log("Power:", x ** y);
+
+
+        // =====================================
+        // INITIAL EXECUTION
+        // =====================================
+
+        calculateBill();
+        convertTemperature();
+        compareNumbers();
+        convertType();
+
+
+        // =====================================
+        // DISPLAY SOURCE CODE IN EDITOR
+        // =====================================
+
+        const sourceCode = document.querySelector("script").textContent
+            .split("// =====================================\n// DISPLAY SOURCE CODE IN EDITOR")[0]
+            .trim();
+
+        const escapedCode = sourceCode
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+        const highlightedCode = escapedCode.replace(
+            /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(const|let|var|function|if|else|return|true|false|null|undefined|typeof)\b|\b(\d+(?:\.\d+)?)\b|\b(console|Number|String)\b/gm,
+            (match, comment, string, keyword, number, func) => {
+
+                if (comment) return `<span class="comment">${comment}</span>`;
+
+                if (string) return `<span class="string">${string}</span>`;
+
+                if (keyword) return `<span class="keyword">${keyword}</span>`;
+
+                if (number) return `<span class="number">${number}</span>`;
+
+                if (func) return `<span class="function">${func}</span>`;
+
+                return match;
+            }
+        );
+
+        document.getElementById("codeDisplay").innerHTML = highlightedCode;
+
+    </script>
+
+</body>
+
+</html>
