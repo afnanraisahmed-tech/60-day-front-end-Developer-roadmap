@@ -1,0 +1,487 @@
+
+:root {
+    --black: #080808;
+    --dark: #111111;
+    --panel: #151515;
+    --white: #ffffff;
+    --gray: #999999;
+    --border: #292929;
+    --code: #d4d4d4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 45px 20px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 65px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--gray);
+}
+
+.day {
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 5px;
+    color: #ccc;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* HERO */
+
+.hero {
+    margin-bottom: 40px;
+}
+
+.tag,
+.small-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gray);
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    margin: 15px 0;
+}
+
+.hero h1 span,
+.checkpoint h2 span,
+.quiz h2 span {
+    color: var(--gray);
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-line {
+    width: 55px;
+    height: 3px;
+    background: white;
+    margin-top: 22px;
+}
+
+/* PROGRESS */
+
+.progress-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 65px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--gray);
+    margin-bottom: 13px;
+    letter-spacing: 1px;
+}
+
+.progress-info strong {
+    color: white;
+    font-size: 13px;
+}
+
+.progress-bar {
+    height: 5px;
+    background: #303030;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0%;
+    background: white;
+    transition: width .3s ease;
+}
+
+/* LESSON */
+
+.lesson {
+    margin-bottom: 85px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 18px;
+}
+
+.section-number {
+    font-size: 45px;
+    font-weight: 800;
+    color: #303030;
+}
+
+.section-heading h2 {
+    font-size: clamp(25px, 4vw, 34px);
+    letter-spacing: -1px;
+    margin-top: 5px;
+}
+
+.description {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 35px;
+}
+
+/* TOPICS */
+
+.topic {
+    margin-bottom: 35px;
+}
+
+.topic h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.topic > p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* EDITOR */
+
+.editor {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 18px;
+    background: #191919;
+    border-bottom: 1px solid var(--border);
+}
+
+.dots {
+    display: flex;
+    gap: 7px;
+}
+
+.dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #777;
+}
+
+.dots span:nth-child(2) {
+    background: #999;
+}
+
+.dots span:nth-child(3) {
+    background: #ccc;
+}
+
+.filename {
+    font: 12px 'JetBrains Mono', monospace;
+    color: #ccc;
+}
+
+.language {
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+pre {
+    padding: 24px;
+    overflow-x: auto;
+    color: var(--code);
+    font: 13px/1.9 'JetBrains Mono', monospace;
+    tab-size: 4;
+}
+
+code {
+    font: inherit;
+}
+
+/* ASSIGNMENTS */
+
+.assignment {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 9px;
+    margin-top: 45px;
+}
+
+.assignment h3 {
+    font-size: 24px;
+    margin: 12px 0 25px;
+    letter-spacing: -1px;
+}
+
+.task {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+}
+
+.task > span {
+    color: #666;
+    font: 14px 'JetBrains Mono', monospace;
+}
+
+.task strong {
+    font-size: 14px;
+}
+
+.task p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 6px;
+}
+
+/* CHECKPOINT */
+
+.checkpoint,
+.quiz {
+    border-top: 1px solid var(--border);
+    padding-top: 45px;
+    margin-bottom: 75px;
+}
+
+.checkpoint h2,
+.quiz h2 {
+    font-size: clamp(25px, 4vw, 35px);
+    letter-spacing: -1px;
+    margin: 12px 0 28px;
+}
+
+#checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#checklist label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: #ccc;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#checklist label:hover {
+    border-color: #777;
+}
+
+#checklist input {
+    accent-color: white;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+#checklist input:checked + span {
+    text-decoration: line-through;
+    color: #777;
+}
+
+/* QUIZ */
+
+.question {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 23px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+}
+
+.question h3 {
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.option {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 12px;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.option input {
+    accent-color: white;
+}
+
+button {
+    background: white;
+    color: black;
+    border: none;
+    padding: 15px 25px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #ccc;
+    transform: translateY(-2px);
+}
+
+#quizResult {
+    margin-top: 20px;
+    color: white;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 25px 3px;
+    border-top: 1px solid var(--border);
+    color: #777;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+footer span {
+    color: white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    body {
+        padding: 25px 14px;
+    }
+
+    header {
+        margin-bottom: 45px;
+    }
+
+    .day {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .section-heading {
+        gap: 14px;
+    }
+
+    .section-number {
+        font-size: 35px;
+    }
+
+    pre {
+        padding: 18px;
+        font-size: 11px;
+    }
+
+    .editor-header {
+        padding: 13px;
+    }
+
+    .assignment {
+        padding: 20px;
+    }
+
+    #checklist {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+::selection {
+    background: white;
+    color: black;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}

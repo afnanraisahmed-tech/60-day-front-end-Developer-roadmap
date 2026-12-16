@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 09 & 10 | JSLAB</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="index.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <div class="logo">JS<span>LAB.</span></div>
+        <div class="day">DAY 09 & 10 / JAVASCRIPT</div>
+    </header>
+
+    <section class="hero">
+        <span class="tag">JAVASCRIPT LEARNING SERIES</span>
+        <h1>JavaScript Practice<span>.</span></h1>
+        <p>
+            Conditions, Loops, Functions and Scope.
+            <br>
+            Learning JavaScript one day at a time.
+        </p>
+        <div class="hero-line"></div>
+    </section>
+
+    <section class="progress-section">
+        <div class="progress-info">
+            <span>YOUR LEARNING PROGRESS</span>
+            <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+    </section>
+
+    <!-- DAY 09 -->
+
+    <section class="lesson">
+
+        <div class="section-heading">
+            <span class="section-number">01</span>
+            <div>
+                <span class="small-title">DAY NINE</span>
+                <h2>Conditions & Loops</h2>
+            </div>
+        </div>
+
+        <p class="description">
+            Learn how JavaScript makes decisions and repeats
+            instructions using conditions and loops.
+        </p>
+
+        <div class="topic">
+            <h3>01. If / Else Conditions</h3>
+            <p>Conditions allow your program to make decisions.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">conditions.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>let marks = 85;
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 80) {
+    console.log("Grade B");
+} else if (marks >= 70) {
+    console.log("Grade C");
+} else {
+    console.log("Fail");
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>02. Switch Statement</h3>
+            <p>Check one variable against multiple possible values.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">switch.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>let day = 2;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    default:
+        console.log("Invalid Day");
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>03. For Loop</h3>
+            <p>Repeat code a specific number of times.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">for-loop.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+// Output:
+// 1
+// 2
+// 3
+// 4
+// 5</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>04. While Loop</h3>
+            <p>A while loop runs as long as its condition is true.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">while.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>05. For...Of Loop</h3>
+            <p>Use for...of to iterate through array values.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">for-of.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>let fruits = ["Apple", "Banana", "Mango"];
+
+for (let fruit of fruits) {
+    console.log(fruit);
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>06. Break & Continue</h3>
+            <p>Break stops a loop. Continue skips the current iteration.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">control.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>for (let i = 1; i <= 5; i++) {
+    if (i === 3) {
+        continue;
+    }
+
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+}
+
+// Output: 1, 2, 4</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>07. Truthy & Falsy</h3>
+            <p>JavaScript converts values into true or false in conditions.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">truthy.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>let username = "";
+
+if (username) {
+    console.log("Welcome!");
+} else {
+    console.log("Username required");
+}
+
+// Falsy values:
+// false, 0, "", null, undefined, NaN</code></pre>
+            </div>
+        </div>
+
+        <div class="assignment">
+            <span class="small-title">PRACTICE TIME</span>
+            <h3>Day 09 Assignments</h3>
+
+            <div class="task">
+                <span>01</span>
+                <div>
+                    <strong>Grade Classifier</strong>
+                    <p>Create a program that checks marks and prints A, B, C, D or Fail.</p>
+                </div>
+            </div>
+
+            <div class="task">
+                <span>02</span>
+                <div>
+                    <strong>Number Range Printer</strong>
+                    <p>Print numbers from 1 to 20. Skip multiples of 3 and stop at 18.</p>
+                </div>
+            </div>
+
+            <div class="task">
+                <span>03</span>
+                <div>
+                    <strong>Username Validation</strong>
+                    <p>Create a function that checks whether a username is empty or provided.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- DAY 10 -->
+
+    <section class="lesson">
+
+        <div class="section-heading">
+            <span class="section-number">02</span>
+            <div>
+                <span class="small-title">DAY TEN</span>
+                <h2>Functions & Scope</h2>
+            </div>
+        </div>
+
+        <p class="description">
+            Learn how to create reusable functions,
+            return values and understand variable scope.
+        </p>
+
+        <div class="topic">
+            <h3>01. Function Declaration</h3>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">function.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>function greet() {
+    console.log("Hello World");
+}
+
+greet();</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>02. Parameters & Return</h3>
+            <p>Parameters accept values and return sends a result back.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">return.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>function add(a, b) {
+    return a + b;
+}
+
+let result = add(10, 20);
+
+console.log(result);
+
+// Output: 30</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>03. Function Expression</h3>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">expression.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>const multiply = function(a, b) {
+    return a * b;
+};
+
+console.log(multiply(4, 5));</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>04. Arrow Functions</h3>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">arrow.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>const square = (number) => {
+    return number * number;
+};
+
+console.log(square(5));
+
+// Short version:
+const double = number => number * 2;</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>05. Default Parameters</h3>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">default.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>function greet(name = "Guest") {
+    return `Hello ${name}`;
+}
+
+console.log(greet("Ali"));
+console.log(greet());
+
+// Hello Ali
+// Hello Guest</code></pre>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>06. Lexical Scope</h3>
+            <p>An inner function can access variables from its outer function.</p>
+
+            <div class="editor">
+                <div class="editor-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="filename">scope.js</span>
+                    <span class="language">JAVASCRIPT</span>
+                </div>
+                <pre><code>function outer() {
+    let message = "Hello";
+
+    function inner() {
+        console.log(message);
+    }
+
+    inner();
+}
+
+outer();</code></pre>
+            </div>
+        </div>
+
+        <div class="assignment">
+            <span class="small-title">PRACTICE TIME</span>
+            <h3>Day 10 Assignments</h3>
+
+            <div class="task">
+                <span>01</span>
+                <div>
+                    <strong>Price Calculator</strong>
+                    <p>Create a function that calculates price multiplied by quantity.</p>
+                </div>
+            </div>
+
+            <div class="task">
+                <span>02</span>
+                <div>
+                    <strong>Text Formatter</strong>
+                    <p>Create an arrow function that converts text into uppercase.</p>
+                </div>
+            </div>
+
+            <div class="task">
+                <span>03</span>
+                <div>
+                    <strong>Email Validation</strong>
+                    <p>Create a function that checks whether an email field is empty.</p>
+                </div>
+            </div>
+
+            <div class="task">
+                <span>04</span>
+                <div>
+                    <strong>Default Parameters</strong>
+                    <p>Create a greeting function with a default name of Guest.</p>
+                </div>
+            </div>
+
+            <div class="task">
+                <span>05</span>
+                <div>
+                    <strong>Scope Practice</strong>
+                    <p>Create an outer function and an inner function that accesses its variable.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CHECKPOINT -->
+
+    <section class="checkpoint">
+
+        <span class="small-title">YOUR LEARNING CHECKPOINT</span>
+        <h2>Track Your Progress<span>.</span></h2>
+
+        <div id="checklist">
+
+            <label>
+                <input type="checkbox">
+                <span>Understand if / else conditions</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand switch statements</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand for and while loops</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand for...of loops</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand break and continue</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand truthy and falsy</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand function declarations</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand arrow functions</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand parameters and return</span>
+            </label>
+
+            <label>
+                <input type="checkbox">
+                <span>Understand lexical scope</span>
+            </label>
+
+        </div>
+
+    </section>
+
+    <!-- QUIZ -->
+
+    <section class="quiz">
+
+        <span class="small-title">TEST YOUR KNOWLEDGE</span>
+        <h2>Quick JavaScript Quiz<span>.</span></h2>
+
+        <div id="quizContainer"></div>
+
+        <button id="submitQuiz">CHECK ANSWERS</button>
+
+        <div id="quizResult"></div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div>© 2026 JSLAB</div>
+        <div>DAY 09 & 10 <span>•</span> JAVASCRIPT LEARNING</div>
+        <div>BLACK & WHITE EDITION</div>
+    </footer>
+
+</div>
+</body>
+</html>
