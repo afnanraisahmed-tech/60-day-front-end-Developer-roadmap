@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABC School — Student Result Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">ABC</div>
+          <div class="brand-text">
+            <span class="brand-name">ABC School</span>
+            <span class="brand-sub">Result Portal</span>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          &times;
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <span class="nav-icon" aria-hidden="true">&#9635;</span>
+          <span>Dashboard Overview</span>
+        </button>
+        <button class="nav-item" data-view="students" type="button">
+          <span class="nav-icon" aria-hidden="true">&#9776;</span>
+          <span>All Students</span>
+        </button>
+        <button class="nav-item" data-view="add-student" type="button">
+          <span class="nav-icon" aria-hidden="true">&#43;</span>
+          <span>Add Student</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="grading-mini-card">
+          <div class="grading-mini-title">Pass &amp; Grading Rules</div>
+          <ul class="grading-mini-list">
+            <li>Max Marks: <strong>500</strong> (5 &times; 100)</li>
+            <li>Min Pass Mark: <strong>40</strong> / subject</li>
+            <li>90–100%: <strong>A+</strong> | 80–89%: <strong>A</strong></li>
+            <li>70–79%: <strong>B</strong> | 60–69%: <strong>C</strong></li>
+            <li>50–59%: <strong>D</strong> | Below 50%: <strong>Fail</strong></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-footer-actions">
+          <button id="loadDummyBtn" class="btn btn-outline btn-full" type="button">
+            Load Dummy Data
+          </button>
+          <button id="clearAllDataBtn" class="btn btn-danger btn-full" type="button">
+            Clear All Data
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">
+            &#9776;
+          </button>
+
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard Overview</h1>
+            <p id="pageSubtitle" class="page-subtitle">Academic performance summary and recent student results</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="accent-picker" role="group" aria-label="Accent color">
+            <button type="button" class="accent-swatch active" data-accent="blue" style="--swatch-color: #2563eb;" title="Blue" aria-label="Blue accent"></button>
+            <button type="button" class="accent-swatch" data-accent="emerald" style="--swatch-color: #059669;" title="Emerald" aria-label="Emerald accent"></button>
+            <button type="button" class="accent-swatch" data-accent="violet" style="--swatch-color: #7c3aed;" title="Violet" aria-label="Violet accent"></button>
+            <button type="button" class="accent-swatch" data-accent="amber" style="--swatch-color: #d97706;" title="Amber" aria-label="Amber accent"></button>
+          </div>
+
+          <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch color theme">
+            🌙 Black Theme
+          </button>
+
+          <button id="quickAddBtn" class="btn btn-primary" type="button">
+            + Add Student
+          </button>
+        </div>
+      </header>
+
+      <!-- Notification Banner / Toast -->
+      <div id="alertBanner" class="alert-banner hidden" role="status" aria-live="polite">
+        <span id="alertMessage"></span>
+        <button id="dismissAlertBtn" class="alert-close" type="button" aria-label="Dismiss message">&times;</button>
+      </div>
+
+      <main class="content-area">
+        <!-- VIEW 1: DASHBOARD OVERVIEW -->
+        <section id="view-dashboard" class="view-section active" aria-labelledby="pageTitle">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-label">Total Students</div>
+              <div id="statTotalStudents" class="stat-value">0</div>
+              <div class="stat-meta">Enrolled in result ledger</div>
+            </article>
+
+            <article class="stat-card stat-card--success">
+              <div class="stat-label">Passed Students</div>
+              <div id="statPassedStudents" class="stat-value">0</div>
+              <div class="stat-meta">All subjects &ge; 40 &amp; &ge; 50%</div>
+            </article>
+
+            <article class="stat-card stat-card--danger">
+              <div class="stat-label">Failed Students</div>
+              <div id="statFailedStudents" class="stat-value">0</div>
+              <div class="stat-meta">Below 50% or any subject under 40</div>
+            </article>
+
+            <article class="stat-card stat-card--accent">
+              <div class="stat-label">Class Average Percentage</div>
+              <div id="statAvgPercentage" class="stat-value">0.00%</div>
+              <div class="stat-meta">Mean across all student records</div>
+            </article>
+          </div>
+
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Student Results</h2>
+                <p class="card-subtitle">Latest added or updated student records (up to 6 shown)</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-view-trigger="students" type="button">
+                View All Records
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="recentStudentsTable">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Roll Number</th>
+                    <th>Total Marks</th>
+                    <th>Obtained Marks</th>
+                    <th>Percentage</th>
+                    <th>Grade</th>
+                    <th>Result Status</th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recentStudentsTbody"></tbody>
+              </table>
+            </div>
+
+            <div id="recentEmptyState" class="empty-state hidden">
+              <div class="empty-icon" aria-hidden="true">&#128196;</div>
+              <h3>No student records available</h3>
+              <p>Add a student or load dummy data to view recent exam results.</p>
+              <button class="btn btn-primary" data-view-trigger="add-student" type="button">Add First Student</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ALL STUDENTS & MANAGEMENT -->
+        <section id="view-students" class="view-section" aria-label="Student Records Management">
+          <div class="card controls-card">
+            <div class="controls-grid">
+              <div class="form-group">
+                <label for="searchInput" class="form-label">Search Name or Roll No.</label>
+                <input
+                  type="search"
+                  id="searchInput"
+                  class="form-control"
+                  placeholder="e.g., Ayesha Khan or 101"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="classFilter" class="form-label">Filter by Class</label>
+                <select id="classFilter" class="form-control">
+                  <option value="ALL">All Classes</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="statusFilter" class="form-label">Result Status</label>
+                <select id="statusFilter" class="form-control">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Pass">Pass</option>
+                  <option value="Fail">Fail</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="sortBySelect" class="form-label">Sort By</label>
+                <select id="sortBySelect" class="form-control">
+                  <option value="name-asc">Name (A – Z)</option>
+                  <option value="name-desc">Name (Z – A)</option>
+                  <option value="marks-desc">Obtained Marks (High – Low)</option>
+                  <option value="marks-asc">Obtained Marks (Low – High)</option>
+                  <option value="percentage-desc">Percentage (High – Low)</option>
+                  <option value="percentage-asc">Percentage (Low – High)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls-footer">
+              <span id="recordsCountLabel" class="records-count">Showing 0 students</span>
+              <button id="clearFiltersBtn" class="btn btn-ghost btn-sm" type="button">Clear Filters</button>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table" id="allStudentsTable">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Roll Number</th>
+                    <th>Class &amp; Sec</th>
+                    <th>Total Marks</th>
+                    <th>Obtained</th>
+                    <th>Percentage</th>
+                    <th>Grade</th>
+                    <th>Status</th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="allStudentsTbody"></tbody>
+              </table>
+            </div>
+
+            <div id="allEmptyState" class="empty-state hidden">
+              <div class="empty-icon" aria-hidden="true">&#128269;</div>
+              <h3>No matching student records</h3>
+              <p>Try adjusting your search query or filters, or add a new student record.</p>
+              <button id="emptyResetFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ADD STUDENT FORM -->
+        <section id="view-add-student" class="view-section" aria-label="Add Student Form">
+          <div class="card form-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Add New Student Record</h2>
+                <p class="card-subtitle">Enter student details and marks (0–100 per subject; maximum total 500)</p>
+              </div>
+            </div>
+
+            <form id="addStudentForm" novalidate>
+              <div id="addFormErrorBox" class="form-error-summary hidden" role="alert"></div>
+
+              <h3 class="form-section-title">Student Information</h3>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="addFullName" class="form-label">Student Full Name <span class="req">*</span></label>
+                  <input type="text" id="addFullName" name="fullName" class="form-control" placeholder="e.g., Bilal Ahmed" />
+                  <span class="field-error" data-error-for="addFullName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="addRollNumber" class="form-label">Roll Number <span class="req">*</span></label>
+                  <input type="text" id="addRollNumber" name="rollNumber" class="form-control" placeholder="e.g., 106" />
+                  <span class="field-error" data-error-for="addRollNumber"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="addClass" class="form-label">Class <span class="req">*</span></label>
+                  <select id="addClass" name="studentClass" class="form-control">
+                    <option value="">Select Class</option>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                  </select>
+                  <span class="field-error" data-error-for="addClass"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="addSection" class="form-label">Section <span class="req">*</span></label>
+                  <select id="addSection" name="section" class="form-control">
+                    <option value="">Select Section</option>
+                    <option value="A">Section A</option>
+                    <option value="B">Section B</option>
+                    <option value="C">Section C</option>
+                  </select>
+                  <span class="field-error" data-error-for="addSection"></span>
+                </div>
+              </div>
+
+              <h3 class="form-section-title">Subject Marks (Out of 100 Each)</h3>
+              <div class="form-grid-subjects">
+                <div class="form-group">
+                  <label for="addEnglish" class="form-label">English Marks <span class="req">*</span></label>
+                  <input type="number" id="addEnglish" name="english" class="form-control subject-input" min="0" max="100" step="1" placeholder="0–100" />
+                  <span class="field-error" data-error-for="addEnglish"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="addMath" class="form-label">Mathematics Marks <span class="req">*</span></label>
+                  <input type="number" id="addMath" name="mathematics" class="form-control subject-input" min="0" max="100" step="1" placeholder="0–100" />
+                  <span class="field-error" data-error-for="addMath"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="addScience" class="form-label">Science Marks <span class="req">*</span></label>
+                  <input type="number" id="addScience" name="science" class="form-control subject-input" min="0" max="100" step="1" placeholder="0–100" />
+                  <span class="field-error" data-error-for="addScience"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="addComputer" class="form-label">Computer Marks <span class="req">*</span></label>
+                  <input type="number" id="addComputer" name="computer" class="form-control subject-input" min="0" max="100" step="1" placeholder="0–100" />
+                  <span class="field-error" data-error-for="addComputer"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="addUrdu" class="form-label">Urdu Marks <span class="req">*</span></label>
+                  <input type="number" id="addUrdu" name="urdu" class="form-control subject-input" min="0" max="100" step="1" placeholder="0–100" />
+                  <span class="field-error" data-error-for="addUrdu"></span>
+                </div>
+              </div>
+
+              <!-- Live Computed Preview -->
+              <div class="live-preview-box" aria-label="Live Result Calculation Preview">
+                <div class="preview-item">
+                  <span class="preview-label">Obtained Marks</span>
+                  <strong id="addPreviewMarks" class="preview-val">0 / 500</strong>
+                </div>
+                <div class="preview-item">
+                  <span class="preview-label">Percentage</span>
+                  <strong id="addPreviewPercentage" class="preview-val">0.00%</strong>
+                </div>
+                <div class="preview-item">
+                  <span class="preview-label">Grade</span>
+                  <strong id="addPreviewGrade" class="preview-val">Fail</strong>
+                </div>
+                <div class="preview-item">
+                  <span class="preview-label">Status</span>
+                  <span id="addPreviewStatus" class="badge badge-fail">Fail</span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="clearAddFormBtn" class="btn btn-secondary">Clear Form</button>
+                <button type="submit" class="btn btn-primary">Save Student Record</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: EDIT STUDENT RECORD -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card modal-card--lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="editModalTitle" class="modal-title">Edit Student Record</h2>
+          <p class="modal-subtitle">Update student details and subject marks</p>
+        </div>
+        <button id="closeEditModalBtn" class="icon-btn" type="button" aria-label="Close edit modal">&times;</button>
+      </div>
+
+      <form id="editStudentForm" novalidate>
+        <input type="hidden" id="editStudentId" />
+        <div id="editFormErrorBox" class="form-error-summary hidden" role="alert"></div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="editFullName" class="form-label">Student Full Name <span class="req">*</span></label>
+            <input type="text" id="editFullName" class="form-control" />
+            <span class="field-error" data-error-for="editFullName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editRollNumber" class="form-label">Roll Number <span class="req">*</span></label>
+            <input type="text" id="editRollNumber" class="form-control" />
+            <span class="field-error" data-error-for="editRollNumber"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editClass" class="form-label">Class <span class="req">*</span></label>
+            <select id="editClass" class="form-control">
+              <option value="Grade 6">Grade 6</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+              <option value="Grade 10">Grade 10</option>
+            </select>
+            <span class="field-error" data-error-for="editClass"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editSection" class="form-label">Section <span class="req">*</span></label>
+            <select id="editSection" class="form-control">
+              <option value="A">Section A</option>
+              <option value="B">Section B</option>
+              <option value="C">Section C</option>
+            </select>
+            <span class="field-error" data-error-for="editSection"></span>
+          </div>
+        </div>
+
+        <h3 class="form-section-title">Subject Marks (Out of 100 Each)</h3>
+        <div class="form-grid-subjects">
+          <div class="form-group">
+            <label for="editEnglish" class="form-label">English <span class="req">*</span></label>
+            <input type="number" id="editEnglish" class="form-control edit-subject-input" min="0" max="100" step="1" />
+            <span class="field-error" data-error-for="editEnglish"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editMath" class="form-label">Mathematics <span class="req">*</span></label>
+            <input type="number" id="editMath" class="form-control edit-subject-input" min="0" max="100" step="1" />
+            <span class="field-error" data-error-for="editMath"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editScience" class="form-label">Science <span class="req">*</span></label>
+            <input type="number" id="editScience" class="form-control edit-subject-input" min="0" max="100" step="1" />
+            <span class="field-error" data-error-for="editScience"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editComputer" class="form-label">Computer <span class="req">*</span></label>
+            <input type="number" id="editComputer" class="form-control edit-subject-input" min="0" max="100" step="1" />
+            <span class="field-error" data-error-for="editComputer"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editUrdu" class="form-label">Urdu <span class="req">*</span></label>
+            <input type="number" id="editUrdu" class="form-control edit-subject-input" min="0" max="100" step="1" />
+            <span class="field-error" data-error-for="editUrdu"></span>
+          </div>
+        </div>
+
+        <div class="live-preview-box">
+          <div class="preview-item">
+            <span class="preview-label">Obtained Marks</span>
+            <strong id="editPreviewMarks" class="preview-val">0 / 500</strong>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Percentage</span>
+            <strong id="editPreviewPercentage" class="preview-val">0.00%</strong>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Grade</span>
+            <strong id="editPreviewGrade" class="preview-val">Fail</strong>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Status</span>
+            <span id="editPreviewStatus" class="badge badge-fail">Fail</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PRINTABLE STUDENT MARKSHEET -->
+  <div id="marksheetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="marksheetSchoolName">
+    <div class="modal-card modal-card--lg marksheet-modal-card">
+      <div class="modal-header no-print">
+        <h2 class="modal-title">Student Result Marksheet</h2>
+        <button id="closeMarksheetBtn" class="icon-btn" type="button" aria-label="Close marksheet">&times;</button>
+      </div>
+
+      <div id="printableMarksheet" class="marksheet-sheet">
+        <div class="marksheet-banner">
+          <div class="marksheet-school">
+            <div class="marksheet-crest" aria-hidden="true">ABC</div>
+            <div>
+              <h2 id="marksheetSchoolName" class="school-title">ABC School</h2>
+              <p class="school-subtitle">Official Academic Examination Report Card</p>
+            </div>
+          </div>
+          <div id="msStatusBadge" class="badge badge-pass">Pass</div>
+        </div>
+
+        <div class="marksheet-meta-grid">
+          <div class="meta-cell">
+            <span class="meta-label">Student Name</span>
+            <strong id="msStudentName" class="meta-value">—</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Roll Number</span>
+            <strong id="msRollNumber" class="meta-value">—</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Class &amp; Section</span>
+            <strong id="msClassSection" class="meta-value">—</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Maximum Marks</span>
+            <strong class="meta-value">500</strong>
+          </div>
+        </div>
+
+        <table class="marksheet-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Max Marks</th>
+              <th>Pass Mark</th>
+              <th>Marks Obtained</th>
+              <th>Subject Status</th>
+            </tr>
+          </thead>
+          <tbody id="msSubjectsTbody"></tbody>
+          <tfoot>
+            <tr>
+              <th colspan="3">Total Obtained Marks</th>
+              <th id="msObtainedTotal">0 / 500</th>
+              <th id="msOverallGrade">—</th>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="marksheet-summary-strip">
+          <div class="summary-pill">
+            <span>Percentage</span>
+            <strong id="msPercentage">0.00%</strong>
+          </div>
+          <div class="summary-pill">
+            <span>Grade</span>
+            <strong id="msGrade">—</strong>
+          </div>
+          <div class="summary-pill">
+            <span>Result Status</span>
+            <strong id="msResultStatus">—</strong>
+          </div>
+        </div>
+
+        <p id="msRemarks" class="marksheet-remarks"></p>
+      </div>
+
+      <div class="modal-footer no-print">
+        <button type="button" id="closeMarksheetFooterBtn" class="btn btn-secondary">Close</button>
+        <button type="button" id="printMarksheetBtn" class="btn btn-primary">Print Marksheet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DELETE / ACTION CONFIRMATION -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-card--sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Confirm Action</h2>
+        <button id="closeConfirmBtn" class="icon-btn" type="button" aria-label="Close confirmation dialog">&times;</button>
+      </div>
+      <p id="confirmMessage" class="confirm-text"></p>
+      <div class="modal-footer">
+        <button type="button" id="cancelConfirmBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmActionBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
