@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNKNOWN QUIZ! — Test Your Knowledge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="brandLogoBtn" data-nav="home">
+        <span class="brand-badge" aria-hidden="true">?</span>
+        <span class="brand-text">UNKNOWN <span class="gradient-text">QUIZ!</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="categories">Categories</button>
+        <button type="button" class="nav-link" data-nav="leaderboard">Leaderboard</button>
+        <button type="button" class="nav-link" data-nav="about">About</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-icon" aria-label="Toggle light or dark theme" title="Toggle Theme">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+        </button>
+        <button type="button" id="navStartBtn" class="btn btn-primary btn-sm">Start Quiz</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HOME VIEW -->
+    <section id="homeView" class="view active" aria-labelledby="heroHeading">
+      <div class="hero-card glass-card">
+        <div class="hero-badge">Interactive Learning Platform • ES6 Modules &amp; Async JavaScript</div>
+        <h1 id="heroHeading" class="hero-title">
+          Test Your <span class="gradient-text">Knowledge!</span>
+        </h1>
+        <p class="hero-subtitle">
+          Practice with focused, timed multiple-choice quizzes across JavaScript, HTML, CSS, and General Knowledge. Every run shuffles questions and answer choices, gives instant feedback, saves your progress, and tracks your top scores locally.
+        </p>
+
+        <div class="hero-controls">
+          <div class="control-group">
+            <label for="categorySelect" class="field-label">Category</label>
+            <select id="categorySelect" class="select-input">
+              <option value="JavaScript">JavaScript</option>
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="General Knowledge">General Knowledge</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="difficultySelect" class="field-label">Difficulty</label>
+            <select id="difficultySelect" class="select-input">
+              <option value="Easy">Easy (90s)</option>
+              <option value="Medium" selected>Medium (120s)</option>
+              <option value="Hard">Hard (150s)</option>
+            </select>
+          </div>
+
+          <button type="button" id="heroStartBtn" class="btn btn-primary btn-lg">
+            Start Quiz →
+          </button>
+        </div>
+
+        <div id="resumeBanner" class="resume-banner hidden">
+          <span id="resumeBannerText">Saved in-progress quiz found!</span>
+          <div class="resume-actions">
+            <button type="button" id="resumeQuizBtn" class="btn btn-secondary btn-sm">Resume Quiz</button>
+            <button type="button" id="discardSavedBtn" class="btn btn-ghost btn-sm">Discard</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Metrics -->
+      <div class="stats-grid" id="homeStatsGrid">
+        <div class="stat-card glass-card">
+          <span class="stat-label">Total Question Bank</span>
+          <span class="stat-value" id="totalBankCount">60</span>
+          <span class="stat-meta">4 categories × 3 levels × 5 questions</span>
+        </div>
+        <div class="stat-card glass-card">
+          <span class="stat-label">Difficulty Levels</span>
+          <span class="stat-value">3 Tiers</span>
+          <span class="stat-meta">Easy (90s) • Medium (120s) • Hard (150s)</span>
+        </div>
+        <div class="stat-card glass-card">
+          <span class="stat-label">Best Score Recorded</span>
+          <span class="stat-value" id="homeBestScore">0%</span>
+          <span class="stat-meta" id="homeBestMeta">Complete a quiz to set a record</span>
+        </div>
+      </div>
+
+      <!-- Available Categories -->
+      <div id="categoriesSection" class="section-block">
+        <div class="section-header">
+          <h2>Available Quiz Categories</h2>
+          <p>Click any category card to select it, or double-click / use the button to start immediately.</p>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+
+      <!-- Features / How It Works -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2>How UNKNOWN QUIZ! Works</h2>
+          <p>Built for active recall, fast feedback, and reliable local state.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card glass-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>Async Question Loading</h3>
+            <p>Questions load asynchronously via Promises and <code>async/await</code> with a loading spinner, error handling, and a retry button.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <div class="feature-icon" aria-hidden="true">🔀</div>
+            <h3>Randomized Questions &amp; Options</h3>
+            <p>Both question order and A–D choices shuffle every attempt while keeping the right answer accurately mapped.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <div class="feature-icon" aria-hidden="true">⏱️</div>
+            <h3>Countdown Timer &amp; Auto-Submit</h3>
+            <p>Each difficulty has a dedicated timer. Submit early with confirmation or let the quiz auto-submit when time reaches 00:00.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <div class="feature-icon" aria-hidden="true">🏆</div>
+            <h3>Progress Resume &amp; Local Leaderboard</h3>
+            <p>In-progress quizzes, best scores, and top runs are stored in <code>localStorage</code> so you never lose your work.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div id="aboutSection" class="section-block">
+        <div class="about-card glass-card">
+          <h2>About UNKNOWN QUIZ!</h2>
+          <p>
+            <strong>UNKNOWN QUIZ!</strong> is a responsive, framework-free quiz web app crafted with semantic HTML5, modern CSS3, and modular ES6+ Vanilla JavaScript. Data loading (<code>questions.js</code>), countdown timing (<code>timer.js</code>), grading (<code>results.js</code>), storage (<code>storage.js</code>), quiz session state (<code>quiz.js</code>), and UI orchestration (<code>app.js</code>) are separated into clean, maintainable modules.
+          </p>
+        </div>
+      </div>
+
+      <!-- Leaderboard Section -->
+      <div id="leaderboardSection" class="section-block">
+        <div class="section-header leaderboard-header">
+          <div>
+            <h2>Leaderboard</h2>
+            <p>Top quiz attempts saved locally in your browser (ranked by accuracy, score, and speed).</p>
+          </div>
+          <button type="button" id="clearLeaderboardBtn" class="btn btn-ghost btn-sm">Clear Scores</button>
+        </div>
+        <div class="glass-card table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Category</th>
+                <th>Difficulty</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+                <th>Time Taken</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+              <tr>
+                <td colspan="6" class="empty-cell">No quiz scores recorded yet. Start a quiz to claim #1!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="view hidden" aria-live="polite">
+      <!-- Loading State -->
+      <div id="quizLoadingState" class="state-card glass-card hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3>Loading Quiz Questions...</h3>
+        <p id="loadingStatusText">Fetching asynchronous question bank and shuffling options...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="quizErrorState" class="state-card glass-card error-state hidden">
+        <div class="error-icon" aria-hidden="true">⚠️</div>
+        <h3>Unable to Load Questions</h3>
+        <p id="quizErrorMessage">An error occurred while loading quiz questions.</p>
+        <div class="state-actions">
+          <button type="button" id="retryLoadBtn" class="btn btn-primary">Retry Loading</button>
+          <button type="button" id="backHomeFromErrorBtn" class="btn btn-ghost">Back to Home</button>
+        </div>
+      </div>
+
+      <!-- Active Quiz Player -->
+      <div id="quizPlayer" class="quiz-container hidden">
+        <div class="quiz-topbar glass-card">
+          <div class="quiz-meta-pills">
+            <span class="pill pill-purple" id="activeCategoryBadge">JavaScript</span>
+            <span class="pill pill-outline" id="activeDifficultyBadge">Medium</span>
+            <span class="pill pill-status" id="loadSuccessBadge">Loaded ✓</span>
+          </div>
+
+          <div class="quiz-progress-wrap">
+            <div class="progress-labels">
+              <span id="questionCounterText">Question 1 of 5</span>
+              <span id="progressPercentText">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+              <div class="progress-fill" id="progressBarFill"></div>
+            </div>
+          </div>
+
+          <div class="timer-box" id="timerBox">
+            <span class="timer-label">Time Left</span>
+            <span class="timer-value mono" id="timerDisplay">02:00</span>
+          </div>
+        </div>
+
+        <!-- Question Jump Navigation -->
+        <div class="question-nav-strip glass-card" id="questionNavStrip" aria-label="Question jump navigation"></div>
+
+        <!-- Question Card -->
+        <article class="question-card glass-card">
+          <p class="question-prompt" id="questionPrompt">Question text appears here</p>
+          <div class="options-list" id="optionsContainer" role="radiogroup" aria-label="Answer choices"></div>
+          <div id="answerFeedback" class="feedback-banner hidden"></div>
+        </article>
+
+        <!-- Quiz Footer Controls -->
+        <div class="quiz-footer">
+          <div class="nav-step-buttons">
+            <button type="button" id="prevQuestionBtn" class="btn btn-secondary">← Previous</button>
+            <button type="button" id="nextQuestionBtn" class="btn btn-secondary">Next →</button>
+          </div>
+          <div class="footer-right-actions">
+            <button type="button" id="quitQuizBtn" class="btn btn-ghost btn-sm">Save &amp; Exit</button>
+            <button type="button" id="submitQuizBtn" class="btn btn-primary">Submit Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="resultView" class="view hidden" aria-labelledby="resultHeading">
+      <div class="result-card glass-card">
+        <div class="result-header">
+          <span class="pill pill-purple" id="resultBadge">Quiz Completed</span>
+          <h2 id="resultHeading">Your Quiz Results</h2>
+          <p id="resultMessage" class="result-message"></p>
+        </div>
+
+        <div class="result-score-hero">
+          <div class="score-ring">
+            <span id="resultPercentage" class="score-percent mono">0%</span>
+            <span class="score-sub">Accuracy</span>
+          </div>
+          <div class="score-summary-text">
+            <div class="final-points">Final Score: <strong id="resultScorePoints">0 / 0</strong></div>
+            <div class="time-taken">Time Taken: <strong id="resultTimeTaken" class="mono">00:00</strong></div>
+          </div>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <span class="breakdown-label">Total Questions</span>
+            <span class="breakdown-value" id="resTotal">0</span>
+          </div>
+          <div class="breakdown-item correct-tint">
+            <span class="breakdown-label">Correct</span>
+            <span class="breakdown-value" id="resCorrect">0</span>
+          </div>
+          <div class="breakdown-item incorrect-tint">
+            <span class="breakdown-label">Incorrect</span>
+            <span class="breakdown-value" id="resIncorrect">0</span>
+          </div>
+          <div class="breakdown-item unanswered-tint">
+            <span class="breakdown-label">Unanswered</span>
+            <span class="breakdown-value" id="resUnanswered">0</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="restartQuizBtn" class="btn btn-primary">Restart Quiz</button>
+          <button type="button" id="reviewAnswersBtn" class="btn btn-secondary">Review Answers</button>
+          <button type="button" id="resultHomeBtn" class="btn btn-ghost">Back to Home</button>
+        </div>
+      </div>
+
+      <!-- Review Answers Panel -->
+      <div id="reviewPanel" class="review-panel hidden">
+        <h3>Answer Review</h3>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card glass-card">
+      <h3 id="confirmModalTitle">Submit Quiz Now?</h3>
+      <p id="confirmModalBody">Are you sure you want to finish and grade your attempt?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="confirmSubmitBtn" class="btn btn-primary">Yes, Submit Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Desktop-Only Custom Cursor (Hidden on Touch / Mobile) -->
+  <div class="custom-cursor-ring" id="customCursorRing" aria-hidden="true"></div>
+  <div class="custom-cursor-dot" id="customCursorDot" aria-hidden="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
