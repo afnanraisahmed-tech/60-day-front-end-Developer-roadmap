@@ -1,6 +1,6 @@
-/* ==========================================================================
+/*
    ABC School — Student Result Management System (Full Functional Script)
-   ========================================================================== */
+*/
 (() => {
   const root = document.documentElement;
 
