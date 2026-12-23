@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Search cities worldwide, explore country details and live weather, and save your favorite destinations." />
+  <title>City Explorer — Searchable World City Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Glass Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="logo" aria-label="City Explorer Home">
+        <span class="logo-mark" aria-hidden="true">🌐</span>
+        <span class="logo-text">City<span>Explorer</span></span>
+      </a>
+
+      <div class="nav-right">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggleBtn"
+          aria-label="Toggle dark or light theme"
+          title="Switch theme"
+        >
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+          <li><a href="#explore" class="nav-link" data-section="explore">Explore Cities</a></li>
+          <li>
+            <a href="#favorites" class="nav-link" data-section="favorites">
+              Favorites <span class="badge" id="favoritesCount">0</span>
+            </a>
+          </li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero" aria-labelledby="heroHeading">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-eyebrow">Global Travel Discovery Dashboard</span>
+        <h1 id="heroHeading" class="hero-title">Explore the World, One City at a Time.</h1>
+        <p class="hero-subtitle">
+          Discover global destinations with live weather pills, country flags, population metrics, coordinates, and instant favorites.
+        </p>
+
+        <form class="search-form" id="searchForm" novalidate>
+          <div class="search-input-group">
+            <label for="citySearchInput" class="sr-only">Search for a city name</label>
+            <input
+              type="text"
+              id="citySearchInput"
+              name="city"
+              class="search-input"
+              placeholder="Search a city (e.g., Tokyo, Paris, Karachi, New York)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary search-btn" id="searchSubmitBtn">
+              Search Cities
+            </button>
+          </div>
+          <p class="form-feedback" id="searchFeedback" role="alert" aria-live="polite"></p>
+        </form>
+
+        <!-- Quick-Search Preset Chips -->
+        <div class="quick-chips" id="quickChips" aria-label="Popular city shortcuts">
+          <span class="quick-chips-label">Trending:</span>
+          <button type="button" class="chip-btn" data-city="Karachi">Karachi</button>
+          <button type="button" class="chip-btn" data-city="Tokyo">Tokyo</button>
+          <button type="button" class="chip-btn" data-city="London">London</button>
+          <button type="button" class="chip-btn" data-city="Paris">Paris</button>
+          <button type="button" class="chip-btn" data-city="Dubai">Dubai</button>
+          <button type="button" class="chip-btn" data-city="New York">New York</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Cities Section -->
+    <section class="section explore-section" id="explore" aria-labelledby="exploreHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="exploreHeading" class="section-title">Explore Cities</h2>
+            <p class="section-subtitle" id="resultsSummary">Showing featured cities around the world</p>
+          </div>
+
+          <div class="controls-bar" role="region" aria-label="Filter and sort cities">
+            <div class="control-group">
+              <label for="countryFilter" class="control-label">Country</label>
+              <select id="countryFilter" class="control-select">
+                <option value="ALL">All Countries</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="sortSelect" class="control-label">Sort By</label>
+              <select id="sortSelect" class="control-select">
+                <option value="name-asc">Name (A → Z)</option>
+                <option value="name-desc">Name (Z → A)</option>
+                <option value="population-desc">Population (High → Low)</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="state-box hidden" id="loadingState" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="state-text">Fetching cities, country flags, and live weather...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="state-box error-box hidden" id="errorState" role="alert">
+          <h3 class="state-title">Something went wrong</h3>
+          <p class="state-text" id="errorMessage">Unable to load city data right now.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="retryBtn">Try Again</button>
+        </div>
+
+        <!-- Empty State -->
+        <div class="state-box empty-box hidden" id="emptyState">
+          <h3 class="state-title">No cities found</h3>
+          <p class="state-text" id="emptyMessage">
+            Try searching for another city name or clearing your country filter.
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm" id="clearEmptyBtn">Show Featured Cities</button>
+        </div>
+
+        <!-- Cities Grid -->
+        <div class="cities-grid" id="citiesGrid" aria-live="polite"></div>
+
+        <!-- Recently Viewed Strip -->
+        <div class="recent-strip hidden" id="recentStrip" aria-labelledby="recentHeading">
+          <div class="recent-header">
+            <h3 id="recentHeading" class="recent-title">Recently Inspected</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="clearRecentBtn">Clear History</button>
+          </div>
+          <div class="recent-pills" id="recentPills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section class="section favorites-section" id="favorites" aria-labelledby="favoritesHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="favoritesHeading" class="section-title">Your Favorite Cities</h2>
+            <p class="section-subtitle">Saved locally in your browser for quick access anytime.</p>
+          </div>
+          <button type="button" class="btn btn-outline-danger btn-sm hidden" id="clearFavoritesBtn">
+            Clear All Favorites
+          </button>
+        </div>
+
+        <div class="state-box empty-box" id="favoritesEmptyState">
+          <h3 class="state-title">No favorites saved yet</h3>
+          <p class="state-text">
+            Click <strong>Add to Favorites</strong> on any city card to build your personal travel list.
+          </p>
+        </div>
+
+        <div class="cities-grid" id="favoritesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Bento About Section -->
+    <section class="section about-section" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-bento">
+        <div class="bento-main">
+          <span class="bento-tag">Architecture &amp; Craft</span>
+          <h2 id="aboutHeading" class="section-title">About City Explorer</h2>
+          <p class="about-text">
+            City Explorer pairs real-time geocoding, current weather telemetry, and country metadata inside a
+            responsive editorial dashboard. Engineered with modular ES6+ JavaScript, custom CSS design tokens,
+            and zero external UI frameworks.
+          </p>
+        </div>
+
+        <div class="bento-stack">
+          <div class="info-pill">
+            <strong>Open-Meteo Geocoding &amp; Weather</strong>
+            <span>Global city search, coordinates &amp; live meteorological data</span>
+          </div>
+          <div class="info-pill">
+            <strong>REST Countries API</strong>
+            <span>High-resolution flags, regions &amp; country profiles</span>
+          </div>
+          <div class="info-pill">
+            <strong>LocalStorage Persistence</strong>
+            <span>Favorites, recent history &amp; theme mode saved locally</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- City Details Modal -->
+  <div
+    class="modal-backdrop hidden"
+    id="cityModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalCityName"
+  >
+    <div class="modal-card" id="modalCard">
+      <button
+        type="button"
+        class="modal-close"
+        id="modalCloseBtn"
+        aria-label="Close city details modal"
+      >
+        &times;
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo footer-logo">
+          <span class="logo-mark" aria-hidden="true">🌐</span>
+          <span class="logo-text">City<span>Explorer</span></span>
+        </a>
+        <p class="footer-desc">
+          A modern travel discovery directory powered by Open-Meteo and REST Countries public APIs.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#explore">Explore Cities</a></li>
+          <li><a href="#favorites">Favorites</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-meta">
+        <h3 class="footer-heading">Project Info</h3>
+        <p>Built with HTML5, CSS3 &amp; ES Modules.</p>
+        <p class="copyright">&copy; <span id="currentYear">2026</span> City Explorer. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
