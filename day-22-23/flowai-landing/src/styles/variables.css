@@ -1,0 +1,12 @@
+:root {
+  --ink: #111827;
+  --muted: #687386;
+  --primary: #6d28d9;
+  --indigo: #4f46e5;
+  --blue: #2563eb;
+  --gradient: linear-gradient(115deg, #6d28d9 0%, #4f46e5 54%, #2563eb 100%);
+  --surface: #f8fafc;
+  --line: #e2e8f0;
+  --white: #ffffff;
+  --shadow: 0 16px 42px rgba(49, 46, 129, 0.1);
+}
